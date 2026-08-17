@@ -1,0 +1,21 @@
+let mainFrame = document.getElementById("main-frame");
+mainFrame.classList="text-center ";
+let time = document.createElement("h1");
+time.classList="font-bold text-4xl";
+let dateBox = document.createElement("div");
+dateBox.style.display="flex";
+dateBox.classList="flex justify-center items-center  gap-4 m-3";
+let day = document.createElement("h2");
+day.classList="font-semibold text-xl";
+let date = document.createElement("h2");
+date.classList="font-semibold text-xl";
+dateBox.append(day, date);
+date.innerText = new Date();
+setInterval(() => {
+  time.innerText = new Date().toLocaleTimeString();
+  day.innerText = new Date().toLocaleString('eng-US',{weekday:'long'});
+  date.innerText = new Date().toLocaleDateString();
+  console.log(date);
+  mainFrame.appendChild(time);
+  mainFrame.appendChild(dateBox);
+}, 1000);
